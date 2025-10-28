@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Secret Diary</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Login Page -->
+    <div id="loginPage" class="page active">
+        <div class="card">
+            <div class="lock-icon">🔒</div>
+            <h1>Secret Diary</h1>
+            <p class="subtitle">Enter your password to unlock</p>
+            <form id="loginForm">
+                <input 
+                    type="password" 
+                    id="passwordInput" 
+                    placeholder="Enter password" 
+                    autocomplete="off"
+                    required
+                >
+                <button type="submit" class="btn btn-primary">Unlock</button>
+            </form>
+            <p id="loginError" class="error-message"></p>
+        </div>
+    </div>
+
+    <!-- Dashboard Page -->
+    <div id="dashboardPage" class="page">
+        <div class="dashboard-container">
+            <div class="dashboard-header">
+                <div>
+                    <h1>My Secret Diary</h1>
+                    <p class="subtitle">Your private thoughts, securely stored</p>
+                </div>
+                <button id="logoutBtn" class="btn btn-secondary">Lock Diary 🔒</button>
+            </div>
+
+            <div class="action-bar">
+                <button id="addEntryBtn" class="btn btn-primary">
+                    ✏️ Add New Entry
+                </button>
+                <div class="entry-count">
+                    <span id="entryCount">0</span> entries
+                </div>
+            </div>
+
+            <div id="entriesList" class="entries-list">
+                <div class="empty-state">
+                    <div class="empty-icon">📖</div>
+                    <p>No diary entries yet</p>
+                    <p class="empty-subtitle">Click "Add New Entry" to start writing</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Entry Form Page -->
+    <div id="entryPage" class="page">
+        <div class="entry-container">
+            <div class="entry-header">
+                <button id="backBtn" class="btn btn-secondary">← Back to Dashboard</button>
+                <h2 id="entryTitle">New Entry</h2>
+            </div>
+
+            <div class="card entry-card">
+                <div class="entry-meta">
+                    <span id="entryDate"></span>
+                </div>
+                <textarea 
+                    id="entryText" 
+                    placeholder="Write your thoughts here..."
+                    rows="15"
+                ></textarea>
+                <div class="entry-actions">
+                    <button id="saveEntryBtn" class="btn btn-primary">💾 Save Entry</button>
+                    <button id="cancelEntryBtn" class="btn btn-secondary">Cancel</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
