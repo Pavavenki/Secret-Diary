@@ -3,17 +3,24 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Secret Diary</title>
+    <title>Secret Diary - Your Personal Sanctuary</title>
     <link rel="stylesheet" href="styles.css">
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 </head>
 <body>
     <!-- Login Page -->
     <div id="loginPage" class="page active">
-        <div class="card">
+        <div class="card login-card">
             <div class="lock-icon">🔒</div>
             <h1>Secret Diary</h1>
-            <p class="subtitle">Enter your password to unlock</p>
+            <p class="subtitle">Your personal sanctuary for thoughts and reflections</p>
+            
+            <!-- Daily Quote on Login -->
+            <div class="quote-box">
+                <div class="quote-icon">💭</div>
+                <p id="loginQuote" class="quote-text"></p>
+            </div>
+            
             <form id="loginForm">
                 <input 
                     type="password" 
@@ -22,7 +29,9 @@
                     autocomplete="off"
                     required
                 >
-                <button type="submit" class="btn btn-primary">Unlock</button>
+                <button type="submit" class="btn btn-primary">
+                    <span>Unlock Your Diary</span>
+                </button>
             </form>
             <p id="loginError" class="error-message"></p>
         </div>
@@ -31,28 +40,88 @@
     <!-- Dashboard Page -->
     <div id="dashboardPage" class="page">
         <div class="dashboard-container">
-            <div class="dashboard-header">
-                <div>
-                    <h1>My Secret Diary</h1>
-                    <p class="subtitle">Your private thoughts, securely stored</p>
+            <!-- Top Header with Quote of the Day -->
+            <div class="quote-of-day">
+                <div class="quote-header">
+                    <span class="quote-label">✨ Quote of the Day</span>
+                    <button id="darkModeToggle" class="theme-toggle" title="Toggle Dark Mode">
+                        <span class="theme-icon">🌙</span>
+                    </button>
                 </div>
-                <button id="logoutBtn" class="btn btn-secondary">Lock Diary 🔒</button>
+                <p id="dailyQuote" class="daily-quote-text"></p>
             </div>
 
+            <!-- Dashboard Header -->
+            <div class="dashboard-header">
+                <div class="header-content">
+                    <div class="header-text">
+                        <h1>My Secret Diary</h1>
+                        <p class="subtitle">Your safe space for thoughts and feelings</p>
+                    </div>
+                    <button id="logoutBtn" class="btn btn-secondary">
+                        <span>🔒 Lock Diary</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Statistics Bar -->
+            <div class="stats-bar">
+                <div class="stat-item">
+                    <div class="stat-icon">📝</div>
+                    <div class="stat-content">
+                        <div class="stat-value" id="totalEntries">0</div>
+                        <div class="stat-label">Total Entries</div>
+                    </div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-icon">✍️</div>
+                    <div class="stat-content">
+                        <div class="stat-value" id="totalWords">0</div>
+                        <div class="stat-label">Words Written</div>
+                    </div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-icon">🔥</div>
+                    <div class="stat-content">
+                        <div class="stat-value" id="writingStreak">0</div>
+                        <div class="stat-label">Day Streak</div>
+                    </div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-icon">⭐</div>
+                    <div class="stat-content">
+                        <div class="stat-value" id="favoriteCount">0</div>
+                        <div class="stat-label">Favorites</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Action Bar -->
             <div class="action-bar">
                 <button id="addEntryBtn" class="btn btn-primary">
-                    ✏️ Add New Entry
+                    <span>✏️ Add New Entry</span>
                 </button>
-                <div class="entry-count">
-                    <span id="entryCount">0</span> entries
+                
+                <div class="action-controls">
+                    <div class="search-box">
+                        <input 
+                            type="text" 
+                            id="searchInput" 
+                            placeholder="🔍 Search entries..."
+                        >
+                    </div>
+                    <button id="exportBtn" class="btn btn-secondary">
+                        <span>📥 Export</span>
+                    </button>
                 </div>
             </div>
 
+            <!-- Entries List -->
             <div id="entriesList" class="entries-list">
                 <div class="empty-state">
                     <div class="empty-icon">📖</div>
                     <p>No diary entries yet</p>
-                    <p class="empty-subtitle">Click "Add New Entry" to start writing</p>
+                    <p class="empty-subtitle">Start your journaling journey today</p>
                 </div>
             </div>
         </div>
@@ -62,7 +131,9 @@
     <div id="entryPage" class="page">
         <div class="entry-container">
             <div class="entry-header">
-                <button id="backBtn" class="btn btn-secondary">← Back to Dashboard</button>
+                <button id="backBtn" class="btn btn-secondary">
+                    <span>← Back to Dashboard</span>
+                </button>
                 <h2 id="entryTitle">New Entry</h2>
             </div>
 
@@ -70,14 +141,43 @@
                 <div class="entry-meta">
                     <span id="entryDate"></span>
                 </div>
+
+                <!-- Mood Selector -->
+                <div class="mood-selector">
+                    <label class="mood-label">How are you feeling?</label>
+                    <div class="mood-options">
+                        <button type="button" class="mood-btn" data-mood="happy" title="Happy">😊</button>
+                        <button type="button" class="mood-btn" data-mood="grateful" title="Grateful">🙏</button>
+                        <button type="button" class="mood-btn" data-mood="calm" title="Calm">😌</button>
+                        <button type="button" class="mood-btn" data-mood="excited" title="Excited">🤩</button>
+                        <button type="button" class="mood-btn" data-mood="thoughtful" title="Thoughtful">🤔</button>
+                        <button type="button" class="mood-btn" data-mood="sad" title="Sad">😢</button>
+                        <button type="button" class="mood-btn" data-mood="anxious" title="Anxious">😰</button>
+                        <button type="button" class="mood-btn" data-mood="angry" title="Angry">😠</button>
+                    </div>
+                </div>
+
                 <textarea 
                     id="entryText" 
-                    placeholder="Write your thoughts here..."
+                    placeholder="Pour your heart out... Write freely and honestly. This is your safe space."
                     rows="15"
                 ></textarea>
+
+                <div class="entry-footer">
+                    <div class="entry-stats">
+                        <span id="charCount">0 characters</span>
+                        <span class="separator">•</span>
+                        <span id="wordCount">0 words</span>
+                    </div>
+                </div>
+
                 <div class="entry-actions">
-                    <button id="saveEntryBtn" class="btn btn-primary">💾 Save Entry</button>
-                    <button id="cancelEntryBtn" class="btn btn-secondary">Cancel</button>
+                    <button id="saveEntryBtn" class="btn btn-primary">
+                        <span>💾 Save Entry</span>
+                    </button>
+                    <button id="cancelEntryBtn" class="btn btn-secondary">
+                        <span>Cancel</span>
+                    </button>
                 </div>
             </div>
         </div>
